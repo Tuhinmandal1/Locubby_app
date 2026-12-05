@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, AppState, Linking, View } from 'react-native';
+import { plan } from '../logic';
 import { Enter, spring } from '../motion';
-import { askPermission, hasPermission, sendTest } from '../reminders';
+import { askPermission, hasPermission, schedule, sendTest } from '../reminders';
 import { useStore } from '../store';
 import { Body, Button, Card, Chip, Chips, Screen, Sheet, Title } from '../ui';
 
@@ -24,14 +25,14 @@ function Sky({ hour }: { hour: number }) {
 }
 
 export function Settings() {
-  const { settings, setSettings, eraseAll } = useStore();
+  const { items, settings, setSettings, eraseAll } = useStore();
   const [allowed, setAllowed] = useState(true);
   const [note, setNote] = useState('');
   const [confirm, setConfirm] = useState(false);
   const check = useCallback(() => { hasPermission().then(setAllowed); }, []);
   useEffect(() => { check(); const s = AppState.addEventListener('change', check); return () => s.remove(); }, [check]);
   const allow = async () => {
-    if (await askPermission()) { setAllowed(true); setSettings({ hour: settings.hour }); }
+    if (await askPermission()) { setAllowed(true); schedule(plan(items, settings.hour)); }
     else Linking.openSettings();
   };
   return (

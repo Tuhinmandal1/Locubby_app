@@ -6,17 +6,27 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/adaptive.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#e8ecda"
+    },
     "android": {
       "package": "com.locubby.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
         "backgroundColor": "#e8ecda"
-      }
+      },
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "plugins": [
       [
         "expo-notifications",
         {
+          "icon": "./assets/notification-icon.png",
           "color": "#9d2b2f"
         }
       ],

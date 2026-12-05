@@ -7,8 +7,12 @@ Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
 });
 
-export async function askPermission(): Promise<boolean> {
+async function ensureChannel() {
   await Notifications.setNotificationChannelAsync(CHANNEL, { name: 'Deadline reminders', importance: Notifications.AndroidImportance.HIGH });
+}
+
+export async function askPermission(): Promise<boolean> {
+  await ensureChannel();
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
   return (await Notifications.requestPermissionsAsync()).granted;
@@ -21,6 +25,7 @@ export function schedule(list: Planned[]) {
   queue = queue.then(async () => {
     await Notifications.cancelAllScheduledNotificationsAsync();
     if (!(await hasPermission())) return;
+    await ensureChannel();
     for (const n of list) {
       await Notifications.scheduleNotificationAsync({
         identifier: n.key,
@@ -32,6 +37,7 @@ export function schedule(list: Planned[]) {
   return queue;
 }
 export async function sendTest() {
+  await ensureChannel();
   await Notifications.scheduleNotificationAsync({
     content: { title: 'Locubby', body: 'Reminders are working on this phone.' },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 5, channelId: CHANNEL },
