@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Locubby",
+    "slug": "locubby",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.locubby.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#e8ecda"
+      }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#9d2b2f"
+        }
+      ],
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Locubby uses the camera to photograph your items.",
+          "photosPermission": "Locubby lets you attach photos to your items.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}
